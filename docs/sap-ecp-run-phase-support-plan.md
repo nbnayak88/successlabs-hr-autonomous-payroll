@@ -1,0 +1,40 @@
+# SAP Activate Run Phase — Employee Central Payroll Support Plan
+
+**Operating rule:** The Payroll Operations Lead owns each pay run. Do not release payment until payroll totals and the payment file reconcile, critical exceptions are resolved, and an independent approver signs off. If a cutoff is at risk, escalate immediately—do not wait for the ticket SLA to expire.
+
+This is a reusable operations template. The SLAs are proposed internal targets, not SAP commitments. Confirm them against local payroll deadlines, support coverage, and vendor contracts before adopting the plan.
+
+## 1. Payroll operations calendar
+
+Set **T = scheduled pay date** for each payroll area. Work backward from the bank’s submission cutoff and local statutory deadlines; adjust for holidays and time zones. The offsets below are a starting point.
+
+| Operations Area | Activity | Frequency | Owner | SLA / Target | Escalation Path | Notes |
+|---|---|---|---|---|---|---|
+| Regular payroll | Close inputs; reconcile Employee Central → ECP replication and time feeds; run payroll simulation | Each cycle, typically T−5 to T−3 business days | Payroll Operations Lead | All expected feeds accounted for; zero unresolved pay-impacting errors at approval | Payroll Ops → EC/ECP Integration Lead → Payroll Manager | Check hires, terminations, retro changes, absences, and failed or missing records. |
+| Regular payroll | Run final payroll; review variances; approve and submit payment file | Each cycle, typically T−2 to T−1 business days | Payroll Manager; Treasury submits | Independent sign-off before submission; bank acknowledgment before cutoff | Payroll Manager → Treasury Lead → Incident Manager if cutoff is at risk | Reconcile payment counts and totals to approved payroll; retain approval and acknowledgment. |
+| Payroll close | Confirm payment outcomes, issue payslips, and reconcile payroll posting to Finance | Pay date through T+2 business days, or earlier if required | Payroll Operations Lead | Payslips available by local deadline; posting reconciled by T+2; every rejection assigned an owner | Payroll Ops → Treasury or Finance → Payroll Manager | Record bank rejections, posting differences, and corrective actions. |
+| Off-cycle payroll | Approve and process urgent corrections, missed pay, or final settlements | As needed | Payroll Manager | Triage within 2 business hours; confirm payment date the same business day | Service Desk → Payroll Manager → Treasury / Compliance | Check local deadlines first. Require independent approval and reconcile separately from regular payroll. |
+| Year-end payroll | Reconcile year-to-date balances and statutory contributions; test forms; close final payroll; file and distribute statements | Annually per jurisdiction; start 8–12 weeks before the first deadline | Country Payroll Lead | 100% of filings and employee statements on time; retain submission receipts | Country Payroll Lead → Tax / Compliance → Finance Controller | Include retro and off-cycle adjustments, amended filings, and validation of next-year tax tables and opening balances. |
+
+## 2. Ticket categories, SLAs, and escalation
+
+Use separate fields for **category** and **severity**. Categories: payroll calculation or retro; EC-to-ECP replication or time feeds; bank payments; Finance posting; payslips or access; statutory or tax; security or privacy; service requests. Assign severity by business impact and time to cutoff.
+
+| Operations Area | Activity | Frequency | Owner | SLA / Target | Escalation Path | Notes |
+|---|---|---|---|---|---|---|
+| P1 — Critical | Pay run blocked, payday or statutory cutoff at risk, or suspected payroll data exposure | 24×7 on-call | Incident Manager | Acknowledge within 15 min; open bridge within 30 min; update every 30 min; target safe workaround or restoration within 4 hours or before cutoff, whichever is earlier | Service Desk → Incident Manager + Payroll Manager → ECP/Basis, Treasury, SAP Support, or Security/Privacy as applicable | Escalate suspected exposure immediately to Security/Privacy. Only authorized Payroll and Treasury roles may approve and release payments. |
+| P2 — High | Material payroll defect affecting a group, but no immediate cutoff risk | Business hours; reclassify if cutoff becomes threatened | Payroll Support Lead | Acknowledge within 1 business hour; workaround target within 1 business day; update daily | Service Desk → Payroll Functional or Integration Lead → SAP Support if product-related | Record affected payroll areas, pay date, and next decision point. |
+| P3 — Standard | Isolated query or defect with a workaround and no imminent pay impact | Business hours | Service Desk Lead | Acknowledge within 4 business hours; resolve within 3 business days | Service Desk → Payroll Functional Support | Reassess priority if a statutory or pay deadline is approaching. |
+| P4 — Request | Access request, report request, or enhancement | Business hours | Service Desk / Product Owner | Acknowledge within 1 business day; provide fulfillment date or backlog decision within 5 business days | Service Desk → Approver or Product Owner | Require approval for access. Keep employee identifiers and payroll values out of general tickets. |
+
+## 3. Releases, compliance, and continuous improvement
+
+| Operations Area | Activity | Frequency | Owner | SLA / Target | Escalation Path | Notes |
+|---|---|---|---|---|---|---|
+| H1/H2 release impact | Review SAP release notes and tenant dates; identify mandatory and optional changes; assign impact and test owners | Each H1/H2 cycle | SuccessFactors Release Manager | Impact assessment approved before preview testing starts | Release Manager → Payroll Manager → Change Advisory Board | Assess EC-to-ECP replication, time, permissions, payroll UI, and downstream integrations. Track ECP maintenance and legal updates on their own schedules. |
+| H1/H2 release validation | Test in preview or a representative non-production tenant; review production readiness; run smoke tests after update | Each H1/H2 cycle | Payroll Test Lead | All critical tests passed or mitigations approved before production update; smoke test before the next live run | Test Lead → Release Manager → Payroll Manager / SAP Support | Test hire/change replication, retro, off-cycle, bank output, posting, and payslips. For SAP-managed updates, agree contingencies rather than assuming rollback is available. |
+| Tax and regulatory compliance | Monitor official authorities and SAP legal-change notices; log effective dates; configure, test, and obtain country sign-off | Weekly and on urgent notices | Country Payroll / Tax Lead | Assess urgent changes within 1 business day; implement and validate before the first affected run or filing | Country Payroll → Tax / Legal → Finance Controller | Maintain a jurisdiction register with source, deadline, owner, test evidence, and filing receipt. |
+| Continuous improvement | Review incidents, payroll corrections, bank rejections, and recurring replication failures; assign corrective actions | After each run; monthly trend review | Payroll Service Owner | P1 root-cause review within 5 business days; every corrective action has an owner and due date | Service Owner → Payroll Governance Board | Track on-time pay, first-pass success, off-cycle corrections, and SLA attainment by payroll area. |
+| User adoption | Track digital payslip access and support demand; use feedback to prioritize training and guidance | Monthly; quarterly feedback review | HRIS Adoption Lead | Baseline in the first month; agree targets in month two; review monthly | Adoption Lead → HRIS Product Owner → Payroll Governance Board | Measure payslip self-service usage among eligible users and payroll tickets per 100 employees; investigate low usage before assuming a training issue. |
+
+**First step:** Publish the next three pay cycles with actual input, approval, and bank cutoffs. Assign a named primary and backup for each critical role, then test the P1 escalation chain before the next live run.
